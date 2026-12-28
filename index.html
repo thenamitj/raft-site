@@ -7,7 +7,7 @@
 <meta name="description" content="Business Banking Simplified for Venture Startups">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>
   :root {
     --night: #151B2E;
@@ -98,16 +98,34 @@
     text-wrap: balance;
   }
 
-  .note {
+  .foot {
     position: absolute;
+    left: clamp(20px, 4vw, 56px);
     right: clamp(20px, 4vw, 56px);
     bottom: clamp(20px, 4vh, 40px);
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 32em) 1fr;
+    align-items: end;
+    gap: 24px;
+  }
+  .foot p {
     margin: 0;
-    max-width: 22em;
-    text-align: right;
     font-size: 14px;
     line-height: 1.5;
     color: var(--dim);
+  }
+  .legal {
+    grid-column: 2;
+    text-align: center;
+    font-size: 13px;
+    font-style: italic;
+    text-wrap: balance;
+  }
+  .note { grid-column: 3; text-align: right; }
+
+  @media (max-width: 760px) {
+    .foot { grid-template-columns: 1fr; gap: 14px; }
+    .legal, .note { grid-column: 1; }
   }
 
   @media (prefers-reduced-motion: reduce) { .horizon { animation: none; } }
@@ -122,7 +140,10 @@
         <p class="sub">Business Banking Simplified for Venture Startups</p>
       </div>
     </div>
-    <p class="note">Backed by Indian VCs. Built in India. For India</p>
+    <footer class="foot">
+      <p class="legal">Raft is a financial technology company, not a bank. Banking services will be provided by our RBI-licensed partner bank.</p>
+      <p class="note">Backed by Indian VCs. Built in India. For India</p>
+    </footer>
   </main>
 </body>
 </html>
