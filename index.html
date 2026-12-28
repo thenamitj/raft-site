@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raft</title>
+<meta name="description" content="Business Banking Simplified for Venture Startups">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --night: #151B2E;
+    --water: #10152A;
+    --text: #EEF0F6;
+    --soft: #C3C9DA;
+    --dim: #8F98B0;
+    --dawn: 255, 236, 216;
+    --haze: 178, 190, 255;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+
+  body {
+    font-family: 'Instrument Sans', system-ui, sans-serif;
+    color: var(--text);
+    background: var(--night);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    overflow: hidden;
+    background: linear-gradient(to bottom, var(--night) 0 64%, var(--water) 64% 100%);
+  }
+
+  /* Dawn on a flat horizon: one thin line of light with a soft glow around it. */
+  .horizon {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 64%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(var(--dawn), .75) 50%, transparent);
+    animation: dawn 2.2s ease-out .2s both;
+  }
+  .horizon::before,
+  .horizon::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .horizon::before {
+    width: min(1600px, 150vw);
+    height: 56vh;
+    background: radial-gradient(closest-side, rgba(var(--haze), .16), rgba(var(--haze), .06) 55%, transparent 100%);
+  }
+  .horizon::after {
+    width: min(760px, 90vw);
+    height: 16vh;
+    background: radial-gradient(closest-side, rgba(var(--dawn), .42), rgba(var(--dawn), .10) 50%, transparent 100%);
+  }
+
+  @keyframes dawn {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    padding: 0 24px 14vh;
+    text-align: center;
+  }
+
+  h1 {
+    margin: 0;
+    font-weight: 500;
+    font-size: clamp(56px, 9.5vw, 144px);
+    line-height: 1;
+    letter-spacing: -0.035em;
+  }
+
+  .sub {
+    margin: clamp(16px, 2vw, 24px) auto 0;
+    max-width: 30em;
+    font-size: clamp(18px, 1.7vw, 23px);
+    line-height: 1.4;
+    color: var(--soft);
+    text-wrap: balance;
+  }
+
+  .note {
+    position: absolute;
+    right: clamp(20px, 4vw, 56px);
+    bottom: clamp(20px, 4vh, 40px);
+    margin: 0;
+    max-width: 22em;
+    text-align: right;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--dim);
+  }
+
+  @media (prefers-reduced-motion: reduce) { .horizon { animation: none; } }
+</style>
+</head>
+<body>
+  <main class="page">
+    <div class="horizon" aria-hidden="true"></div>
+    <div class="hero">
+      <div>
+        <h1>Meet Raft.</h1>
+        <p class="sub">Business Banking Simplified for Venture Startups</p>
+      </div>
+    </div>
+    <p class="note">Backed by Indian VCs. Built in India. For India</p>
+  </main>
+</body>
+</html>
